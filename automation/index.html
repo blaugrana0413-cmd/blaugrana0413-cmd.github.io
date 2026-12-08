@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Automation Lab — 無料Webツール・Chrome拡張・業務自動化GASキット</title>
+  <meta name="description" content="登録不要・完全ローカル動作の無料Webツール、プライバシー重視のChrome拡張（TableSnap / PromptClip）、Google Workspace業務自動化GASキット一覧。" />
+  <meta property="og:title" content="Simple Automation Lab — Co Creation Lab" />
+  <meta property="og:description" content="Free local web tools, privacy-first Chrome extensions, and Google Apps Script automation kits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://blaugrana0413-cmd.github.io/automation/" />
+  <link rel="canonical" href="https://blaugrana0413-cmd.github.io/automation/" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --border: #e2e8f0;
+      --accent: #1a73e8;
+      --accent-dark: #1557b0;
+      --accent-soft: #eff6ff;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-parent {
+      color: var(--text-subtle);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-link { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+    .nav-link:hover { color: var(--accent); text-decoration: none; }
+    .lang-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+      flex: 1;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 44px;
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    section { margin-bottom: 48px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .tag-free {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+    .tag-wait {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+    .price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-subtle);
+    }
+    .card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #e2e8f0; }
+
+    .store-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .store-card:hover { border-color: var(--accent); text-decoration: none; }
+    .store-card strong { color: var(--text); font-size: 15px; }
+    .store-card span { color: var(--text-subtle); font-size: 13px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px;
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: var(--text-subtle); }
+
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ja"] { display: none; }
+    body.en [data-lang="en"] { display: revert; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a href="/automation/" class="brand">
+        <span>Simple Automation Lab</span>
+        <span class="brand-parent">by Co Creation Lab</span>
+      </a>
+      <div class="nav-links">
+        <a href="#free-tools" class="nav-link">
+          <span data-lang="ja">無料ツール</span>
+          <span data-lang="en">Free Tools</span>
+        </a>
+        <a href="#extensions" class="nav-link">
+          <span data-lang="ja">Chrome拡張</span>
+          <span data-lang="en">Extensions</span>
+        </a>
+        <a href="#gas-kits" class="nav-link">
+          <span data-lang="ja">GAS自動化キット</span>
+          <span data-lang="en">GAS Kits</span>
+        </a>
+        <a href="/" class="nav-link">
+          <span data-lang="ja">ラボ総合トップ</span>
+          <span data-lang="en">Main Portal</span>
+        </a>
+        <button id="langToggle" class="lang-btn" type="button">EN / 日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="badge">PRIVACY-FIRST &bull; ZERO BLOAT &bull; READY IN MINUTES</span>
+      <h1>
+        <span data-lang="ja">毎日の面倒な手作業を、<br />1クリックで終わらせる小さなツール群。</span>
+        <span data-lang="en">Small, privacy-first tools<br />that automate daily work in one click.</span>
+      </h1>
+      <p>
+        <span data-lang="ja">Simple Automation Lab では、登録不要で今すぐ使える無料Webツール、100%ローカル動作のChrome拡張機能、コピペで動くGoogle Apps Script（GAS）業務自動化キットを公開しています。</span>
+        <span data-lang="en">Simple Automation Lab builds zero-signup browser utilities, 100% local Chrome extensions, and copy-paste Google Workspace automation kits for freelancers and small teams.</span>
+      </p>
+    </div>
+
+    <!-- 1. Free Web Tools -->
+    <section id="free-tools">
+      <div class="section-head">
+        <h2>
+          <span data-lang="ja">無料Webミニツール（登録不要・完全ローカル処理）</span>
+          <span data-lang="en">Free Web Utilities (100% Client-Side)</span>
+        </h2>
+        <span>
+          <span data-lang="ja">ファイルはサーバーに送信されません</span>
+          <span data-lang="en">Your files never leave your browser</span>
+        </span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-free">FREE WEB TOOL</span>
+            <span class="price">¥0 / Free</span>
+          </div>
+          <h3>
+            <span data-lang="ja">CSV文字化け一発修正ツール</span>
+            <span data-lang="en">CSV Encoding Fixer</span>
+          </h3>
+          <p>
+            <span data-lang="ja">Shift_JIS / UTF-8 / EUC-JP を自動判定し、Excelで文字化けしない「UTF-8（BOM付き）」やGoogleスプレッドシート向け形式へ1クリック変換。プレビュー＆複数ファイル一括対応。</span>
+            <span data-lang="en">Auto-detect Shift_JIS, UTF-8, and EUC-JP CSV files, preview cleanly in a table, and convert to Excel-safe UTF-8 (with BOM) or TSV in one click.</span>
+          </p>
+          <div class="btn-row">
+            <a href="/csv-fixer/" class="btn btn-primary">
+              <span data-lang="ja">今すぐ使う &rarr;</span>
+              <span data-lang="en">Open Tool &rarr;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Chrome Extensions -->
+    <section id="extensions">
+      <div class="section-head">
+        <h2>
+          <span data-lang="ja">Chrome 拡張機能（100% ローカル動作）</span>
+          <span data-lang="en">Chrome Extensions (100% Local)</span>
+        </h2>
+        <span>
+          <a href="/privacy-policy/">
+            <span data-lang="ja">共通プライバシーポリシー &rarr;</span>
+            <span data-lang="en">Privacy Policy &rarr;</span>
+          </a>
+        </span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">CHROME EXTENSION</span>
+            <span class="price">Free / Pro $9</span>
+          </div>
+          <h3>TableSnap</h3>
+          <p>
+            <span data-lang="ja">Webページ上のHTMLテーブルを1クリックで自動検出し、崩れずにCSV / TSV / Markdownとしてコピー・書き出しできるChrome拡張。</span>
+            <span data-lang="en">Detect and copy or export any HTML table on the web to clean CSV, Excel-ready TSV, or Markdown in one click.</span>
+          </p>
+          <div class="btn-row">
+            <a href="https://chromewebstore.google.com/detail/cbkkgijedlfndddhkobichlaieifooak" target="_blank" rel="noopener" class="btn btn-primary">Chrome Web Store</a>
+            <a href="https://blaugrana8.gumroad.com/l/hylauc" target="_blank" rel="noopener" class="btn btn-outline">Pro ($9)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">CHROME EXTENSION</span>
+            <span class="price">Free / Pro $9</span>
+          </div>
+          <h3>PromptClip</h3>
+          <p>
+            <span data-lang="ja">Web記事やドキュメントをノイズ除去した綺麗なMarkdownへ変換し、ChatGPT / Claude / Gemini へ渡すプロンプトを1クリック作成。</span>
+            <span data-lang="en">Clip any web article into clean, noise-free Markdown with customizable prompt templates for ChatGPT, Claude, and Gemini.</span>
+          </p>
+          <div class="btn-row">
+            <a href="https://chromewebstore.google.com/detail/giolbdgjofkklhggmkkegjfgegoghpkh" target="_blank" rel="noopener" class="btn btn-primary">Chrome Web Store</a>
+            <a href="https://blaugrana8.gumroad.com/l/uyuftc" target="_blank" rel="noopener" class="btn btn-outline">Pro ($9)</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-wait">CWS COMING SOON</span>
+            <span class="price">Pro $9</span>
+          </div>
+          <h3>PageNote</h3>
+          <p>
+            <span data-lang="ja">開いているWebページごとに付箋メモとタグをローカル保存。リサーチや比較検討のメモをURL単位で自動復元します。</span>
+            <span data-lang="en">Attach private, local sticky notes and tags to any URL. Automatically resurface your research notes whenever you revisit a page.</span>
+          </p>
+          <div class="btn-row">
+            <a href="https://blaugrana8.gumroad.com/l/tpduzw" target="_blank" rel="noopener" class="btn btn-outline">Gumroad ($9)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. GAS Kits -->
+    <section id="gas-kits">
+      <div class="section-head">
+        <h2>
+          <span data-lang="ja">Google Workspace / GAS 業務自動化キット</span>
+          <span data-lang="en">Google Workspace / GAS Automation Kits</span>
+        </h2>
+        <span>
+          <span data-lang="ja">無料お試し版あり・買い切り</span>
+          <span data-lang="en">One-time purchase &bull; Free Lite versions available</span>
+        </span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">GAS KIT &bull; JP</span>
+            <span class="price">¥1,280〜 / 無料版あり</span>
+          </div>
+          <h3>
+            <span data-lang="ja">Gmail領収書・請求書 自動収集GASキット</span>
+            <span data-lang="en">Gmail Receipt &amp; Invoice Collector (JP)</span>
+          </h3>
+          <p>
+            <span data-lang="ja">Gmailに届く領収書・請求書PDFを自動検索し、Googleドライブへ年月別整理＆スプレッドシートへ一覧台帳化。確定申告の回収作業をゼロに。</span>
+            <span data-lang="en">Automatically extracts PDF receipts and invoices from Gmail into organized Google Drive folders and a Google Sheets ledger.</span>
+          </p>
+          <div class="btn-row">
+            <a href="https://note.com/tasty_plover2394/n/ndd43afd54678" target="_blank" rel="noopener" class="btn btn-primary">note (¥1,480)</a>
+            <a href="https://cocreation-lab.booth.pm/items/9303160" target="_blank" rel="noopener" class="btn btn-outline">BOOTH (¥1,280)</a>
+            <a href="https://cocreation-lab.booth.pm/items/9303183" target="_blank" rel="noopener" class="btn btn-outline">無料版</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">GAS KIT &bull; JP</span>
+            <span class="price">¥1,280〜 / 無料版あり</span>
+          </div>
+          <h3>
+            <span data-lang="ja">Googleフォーム→請求書PDF＆メール送付GASキット</span>
+            <span data-lang="en">Google Form to PDF Invoice Sender (JP)</span>
+          </h3>
+          <p>
+            <span data-lang="ja">Googleフォームの申込みをトリガーに、A4請求書PDFを自動生成して控え保存＆送付メール（下書き/自動送信）まで一気通貫で自動化。</span>
+            <span data-lang="en">Generates a formatted A4 PDF invoice from Google Form submissions and prepares or sends the billing email automatically.</span>
+          </p>
+          <div class="btn-row">
+            <a href="https://note.com/tasty_plover2394/n/n5b6d2689887b" target="_blank" rel="noopener" class="btn btn-primary">note (¥1,480)</a>
+            <a href="https://cocreation-lab.booth.pm/items/9309594" target="_blank" rel="noopener" class="btn btn-outline">BOOTH (¥1,280)</a>
+            <a href="https://cocreation-lab.booth.pm/items/9309723" target="_blank" rel="noopener" class="btn btn-outline">無料版</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">GAS KIT &bull; JP</span>
+            <span class="price">¥1,280〜 / 無料版あり</span>
+          </div>
+          <h3>
+            <span data-lang="ja">顧客リスト→Gmail「下書き」一括作成GASキット</span>
+            <span data-lang="en">Bulk Gmail Draft Generator from Sheets (JP)</span>
+          </h3>
+          <p>
+            <span data-lang="ja">スプレッドシートの顧客名簿から宛名差し込み済みのGmail下書きを一括生成。送信前に目視チェックできるため、誤送信ゼロで案内・挨拶メールを作成できます。</span>
+            <span data-lang="en">Creates personalized Gmail drafts in bulk directly from a Google Sheets contact list so you can review every message before sending.</span>
+          </p>
+          <div class="btn-row">
+            <a href="https://note.com/tasty_plover2394/n/nb646e23fb42c" target="_blank" rel="noopener" class="btn btn-primary">note (¥1,480)</a>
+            <a href="https://cocreation-lab.booth.pm/items/9327729" target="_blank" rel="noopener" class="btn btn-outline">BOOTH (¥1,280)</a>
+            <a href="https://cocreation-lab.booth.pm/items/9327774" target="_blank" rel="noopener" class="btn btn-outline">無料版</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">GLOBAL &bull; EN</span>
+            <span class="price">$19 / Free Lite</span>
+          </div>
+          <h3>2027 Freelance Finance &amp; 1-Click PDF Invoice Kit</h3>
+          <p>
+            <span data-lang="ja">英語圏フリーランス向けの売上・経費管理＆1クリックPDF請求書発行テンプレート（Googleスプレッドシート＋GAS）。無料Lite版あり。</span>
+            <span data-lang="en">All-in-one Google Sheets income, expense, and 1-click PDF invoice generator built for independent freelancers in 2027.</span>
+          </p>
+          <div class="btn-row">
+            <a href="https://blaugrana8.gumroad.com/l/jbobtx" target="_blank" rel="noopener" class="btn btn-primary">Gumroad ($19)</a>
+            <a href="https://blaugrana8.gumroad.com/l/eanexu" target="_blank" rel="noopener" class="btn btn-outline">Free Lite ($0+)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Storefronts & Articles -->
+    <section id="storefronts">
+      <div class="section-head">
+        <h2>
+          <span data-lang="ja">公式ショップ・無料記事</span>
+          <span data-lang="en">Official Storefronts &amp; Guides</span>
+        </h2>
+      </div>
+      <div class="store-bar">
+        <a href="https://note.com/tasty_plover2394" target="_blank" rel="noopener" class="store-card">
+          <strong>note（シンプル業務自動化ラボ）</strong>
+          <span>
+            <span data-lang="ja">無料の時短テク記事＆GASキット解説</span>
+            <span data-lang="en">Free Japanese workflow guides &amp; kits</span>
+          </span>
+        </a>
+        <a href="https://cocreation-lab.booth.pm/" target="_blank" rel="noopener" class="store-card">
+          <strong>BOOTH（Co Creation Lab）</strong>
+          <span>
+            <span data-lang="ja">国内向けGASキット（無料お試し版あり）</span>
+            <span data-lang="en">Japanese GAS kits &amp; free Lite editions</span>
+          </span>
+        </a>
+        <a href="https://blaugrana8.gumroad.com/" target="_blank" rel="noopener" class="store-card">
+          <strong>Gumroad（Global）</strong>
+          <span>
+            <span data-lang="ja">Chrome拡張Pro版・英語テンプレート</span>
+            <span data-lang="en">Chrome Extension Pro &amp; English templates</span>
+          </span>
+        </a>
+        <a href="/privacy-policy/" class="store-card">
+          <strong>Privacy Policy</strong>
+          <span>
+            <span data-lang="ja">Chrome拡張・共通プライバシーポリシー</span>
+            <span data-lang="en">100% local privacy commitment</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Simple Automation Lab &bull; Co Creation Lab</span>
+      <div class="footer-links">
+        <a href="/">Co Creation Lab Top</a>
+        <a href="/csv-fixer/">CSV Encoding Fixer</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem("ccl_lang");
+      const defaultEn = saved ? saved === "en" : !(navigator.language || "").toLowerCase().startsWith("ja");
+      if (defaultEn) document.body.classList.add("en");
+      document.getElementById("langToggle").addEventListener("click", function () {
+        const isEn = document.body.classList.toggle("en");
+        localStorage.setItem("ccl_lang", isEn ? "en" : "ja");
+      });
+    })();
+  </script>
+</body>
+</html>
