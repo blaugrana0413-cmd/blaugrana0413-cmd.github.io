@@ -212,6 +212,24 @@
       background: var(--accent-dark);
       text-decoration: none;
     }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-actions .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
     .coming-card {
       border-style: dashed;
       background: #f8fafc;
@@ -307,10 +325,15 @@
           <span class="meta-pill">Mobile &amp; PC</span>
           <span class="meta-pill">No Login</span>
         </div>
-        <a href="/pokko-moss-ruins/" class="btn">
-          <span data-lang="ja">ゲームを遊ぶ &rarr;</span>
-          <span data-lang="en">Play Now &rarr;</span>
-        </a>
+        <div class="card-actions">
+          <a href="/pokko-moss-ruins/" class="btn">
+            <span data-lang="ja">ゲームを遊ぶ &rarr;</span>
+            <span data-lang="en">Play Now &rarr;</span>
+          </a>
+          <a href="https://audioassetlab.itch.io/pokko-moss-ruins" target="_blank" rel="noopener" class="btn btn-outline">
+            itch.io &rarr;
+          </a>
+        </div>
       </article>
 
       <article class="card">
@@ -355,10 +378,15 @@
           <span class="meta-pill">Mobile &amp; PC</span>
           <span class="meta-pill">No Login</span>
         </div>
-        <a href="/salt-star-raid/" class="btn">
-          <span data-lang="ja">ゲームを遊ぶ &rarr;</span>
-          <span data-lang="en">Play Now &rarr;</span>
-        </a>
+        <div class="card-actions">
+          <a href="/salt-star-raid/" class="btn">
+            <span data-lang="ja">ゲームを遊ぶ &rarr;</span>
+            <span data-lang="en">Play Now &rarr;</span>
+          </a>
+          <a href="https://audioassetlab.itch.io/salt-star-raid" target="_blank" rel="noopener" class="btn btn-outline">
+            itch.io &rarr;
+          </a>
+        </div>
       </article>
     </section>
   </main>
@@ -369,7 +397,8 @@
       <div class="footer-links">
         <a href="/">Home</a>
         <a href="/automation/">Automation Lab</a>
-        <a href="https://cocreation-lab.itch.io/" target="_blank" rel="noopener">itch.io (Audio Assets)</a>
+        <a href="https://audioassetlab.itch.io/" target="_blank" rel="noopener">itch.io (Games &amp; Audio)</a>
+        <a href="https://cocreation-lab.itch.io/" target="_blank" rel="noopener">itch.io (Legacy Audio)</a>
       </div>
     </div>
   </footer>
