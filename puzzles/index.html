@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Press Lab — 1日1問 ロジック＆計算パズル体験版</title>
+  <meta name="description" content="登録不要・無料で遊べる1日1問ロジックパズル体験版（Binairo 0/1パズル＆計算ロジックパズル）。Amazon KDP『Logic Press Lab』公式お試しページ。" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4JBQRB5E9M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-4JBQRB5E9M');
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --accent: #0f766e; --accent-dark: #115e59;
+      --accent-soft: #f0fdfa; --warn: #b45309;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 960px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 16px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .badge { background: var(--accent); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 6px; }
+    .lang-btn { background: #f1f5f9; border: 1px solid var(--border); padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+    h1 { font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; margin-bottom: 6px; }
+    .lead { color: var(--muted); font-size: 14.5px; margin-bottom: 20px; }
+
+    .days { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+    .day-btn {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; color: var(--text);
+    }
+    .day-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .board-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; box-shadow: 0 4px 20px rgba(15,23,42,.05); margin-bottom: 24px; }
+    .board-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .board-head h2 { font-size: 18px; font-weight: 800; }
+    .rule { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+
+    .grid-wrap { display: flex; justify-content: center; margin: 10px 0 18px; }
+    .grid { display: grid; border: 3px solid #0f172a; user-select: none; }
+    .cell {
+      width: 56px; height: 56px; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; cursor: pointer; position: relative; background: #fff;
+    }
+    @media (max-width: 480px) { .cell { width: 46px; height: 46px; font-size: 20px; } }
+    .cell.given { background: #e2e8f0; cursor: default; color: #0f172a; }
+    .cell.user { color: var(--accent); }
+    .cell.err { background: #fee2e2; color: #b91c1c; }
+    .cell.ok { background: #dcfce7; }
+    .cage-lbl { position: absolute; top: 2px; left: 4px; font-size: 11px; font-weight: 800; color: var(--accent-dark); line-height: 1; }
+
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn { padding: 9px 18px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-sec { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .msg { text-align: center; margin-top: 12px; font-size: 14px; font-weight: 700; min-height: 22px; }
+
+    .kdp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .kdp-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .kdp-card h3 { font-size: 16px; font-weight: 800; }
+    .kdp-card p { font-size: 13.5px; color: var(--muted); flex: 1; }
+    .kdp-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .kdp-links a { display: inline-block; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; background: #0f172a; color: #fff; text-decoration: none; }
+    .kdp-links a.sec { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="ja"] { display: none; }
+    body.en [data-lang="en"] { display: inline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="/" class="brand">
+        <span>Logic Press Lab</span>
+        <span class="badge">PUZZLES</span>
+      </a>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="/" style="font-size:13px;font-weight:600;color:var(--muted)">Co:Creation Lab</a>
+        <button id="langBtn" class="lang-btn" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>
+      <span data-lang="ja">1日1問 ロジック＆計算パズル体験版</span>
+      <span data-lang="en">Daily Logic &amp; Math Puzzle Trial</span>
+    </h1>
+    <p class="lead">
+      <span data-lang="ja">マスをタップして数字を切り替えられます。10問すべて無料で遊べます。もっと解きたい方は Amazon KDP 書籍へ！</span>
+      <span data-lang="en">Tap any cell to cycle numbers. Play all 10 sample puzzles free — grab the full 100–150 puzzle books on Amazon!</span>
+    </p>
+
+    <div id="days" class="days"></div>
+
+    <section class="board-card">
+      <div class="board-head">
+        <h2 id="pTitle">Loading...</h2>
+        <span id="pBadge" class="badge">DAY 1</span>
+      </div>
+      <p id="pRule" class="rule"></p>
+      <div class="grid-wrap"><div id="grid" class="grid"></div></div>
+      <div class="actions">
+        <button id="checkBtn" class="btn" type="button">
+          <span data-lang="ja">答え合わせ</span><span data-lang="en">Check Answer</span>
+        </button>
+        <button id="resetBtn" class="btn btn-sec" type="button">
+          <span data-lang="ja">リセット</span><span data-lang="en">Reset</span>
+        </button>
+        <button id="solveBtn" class="btn btn-sec" type="button">
+          <span data-lang="ja">解答を見る</span><span data-lang="en">Show Solution</span>
+        </button>
+      </div>
+      <div id="msg" class="msg"></div>
+    </section>
+
+    <section class="kdp-grid">
+      <article class="kdp-card">
+        <h3>Logic Grid &amp; Binary Puzzle Collection (K-1)</h3>
+        <p>
+          <span data-lang="ja">Binairo（0と1パズル）＆ロジックグリッド計150問収録。Kindle版（$3.99）・ペーパーバック版（$7.99）好評発売中！</span>
+          <span data-lang="en">150 curated Binairo &amp; Logic Grid puzzles. Available now on Amazon Kindle ($3.99) &amp; Paperback ($7.99).</span>
+        </p>
+        <div class="kdp-links">
+          <a href="https://www.amazon.com/dp/B0HVXCWP9L" target="_blank" rel="noopener">Amazon.com (Kindle)</a>
+          <a href="https://www.amazon.co.jp/dp/B0HVXCWP9L" target="_blank" rel="noopener" class="sec">Amazon.co.jp</a>
+        </div>
+      </article>
+
+      <article class="kdp-card">
+        <h3>毎日5分！大人のロジック＆計算パズル100選 (K-3)</h3>
+        <p>
+          <span data-lang="ja">1日5分で頭が冴える計算ロジックパズル（Calcudoku）100問収録。Kindle版（¥399）好評発売中！</span>
+          <span data-lang="en">100 Japanese Calcudoku &amp; arithmetic logic puzzles for daily brain training. Kindle edition (¥399) available now.</span>
+        </p>
+        <div class="kdp-links">
+          <a href="https://www.amazon.co.jp/dp/B0HVFXNKYD" target="_blank" rel="noopener">Amazon.co.jp (¥399)</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+    let isEn = !(navigator.language || '').toLowerCase().startsWith('ja');
+    const langBtn = document.getElementById('langBtn');
+    function applyLang() {
+      document.body.classList.toggle('en', isEn);
+      document.documentElement.lang = isEn ? 'en' : 'ja';
+      langBtn.textContent = isEn ? '日本語' : 'English';
+      if (puzzles.length) renderPuzzle();
+    }
+    langBtn.addEventListener('click', () => { isEn = !isEn; applyLang(); });
+
+    let puzzles = [], cur = 0, userGrid = [];
+    const daysEl = document.getElementById('days'), gridEl = document.getElementById('grid'), msgEl = document.getElementById('msg');
+
+    function initUserGrid() {
+      const p = puzzles[cur];
+      if (p.type === 'binairo') {
+        userGrid = p.puzzle.map(r => r.slice());
+      } else {
+        userGrid = Array.from({ length: 4 }, () => Array(4).fill(null));
+      }
+      msgEl.textContent = '';
+    }
+
+    function renderDays() {
+      daysEl.innerHTML = '';
+      puzzles.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'day-btn' + (idx === cur ? ' active' : '');
+        b.textContent = `Day ${p.day} (${p.type === 'binairo' ? '0/1' : 'Calc'})`;
+        b.onclick = () => { cur = idx; initUserGrid(); renderDays(); renderPuzzle(); };
+        daysEl.appendChild(b);
+      });
+    }
+
+    function renderPuzzle(checkMode = false) {
+      const p = puzzles[cur];
+      document.getElementById('pBadge').textContent = `DAY ${p.day} / 10`;
+      if (p.type === 'binairo') {
+        document.getElementById('pTitle').textContent = isEn ? 'Binairo (0 & 1 Logic Puzzle)' : 'Binairo（0と1のロジックパズル）';
+        document.getElementById('pRule').textContent = isEn
+          ? 'Each row & column has three 0s and three 1s. No 3 identical digits adjacent. All rows/cols unique.'
+          : '各行・各列に0と1を3個ずつ。同じ数字の3連続はNG。同じ行・列の重複もNG。';
+        gridEl.style.gridTemplateColumns = 'repeat(6, auto)';
+        gridEl.innerHTML = '';
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 6; c++) {
+            const cell = document.createElement('div');
+            const given = p.puzzle[r][c] !== null;
+            const val = userGrid[r][c];
+            cell.className = 'cell ' + (given ? 'given' : 'user');
+            if (checkMode && !given && val !== null) {
+              cell.classList.add(val === p.solution[r][c] ? 'ok' : 'err');
+            }
+            cell.textContent = val === null ? '' : String(val);
+            if (!given) {
+              cell.onclick = () => {
+                userGrid[r][c] = val === null ? 0 : (val === 0 ? 1 : null);
+                msgEl.textContent = '';
+                renderPuzzle();
+              };
+            }
+            gridEl.appendChild(cell);
+          }
+        }
+      } else {
+        document.getElementById('pTitle').textContent = isEn ? 'Calcudoku 4×4 (Math Logic)' : '計算ロジックパズル（Calcudoku 4×4）';
+        document.getElementById('pRule').textContent = isEn
+          ? 'Fill 1–4 once per row & column. Numbers in each bold cage must match the target operation.'
+          : '各行・各列に1〜4を1回ずつ。太枠内の数字を計算すると左上の数になります。';
+        gridEl.style.gridTemplateColumns = 'repeat(4, auto)';
+        gridEl.innerHTML = '';
+        const cmap = {};
+        p.cages.forEach((cg, id) => cg.cells.forEach(([r, c]) => { cmap[`${r},${c}`] = id; }));
+        const topLefts = new Map();
+        p.cages.forEach(cg => {
+          const sorted = cg.cells.slice().sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+          topLefts.set(`${sorted[0][0]},${sorted[0][1]}`, `${cg.target}${cg.op}`);
+        });
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cell = document.createElement('div');
+            const val = userGrid[r][c];
+            cell.className = 'cell user';
+            const cid = cmap[`${r},${c}`];
+            if (r === 0 || cmap[`${r-1},${c}`] !== cid) cell.style.borderTop = '3px solid #0f172a';
+            if (r === 3 || cmap[`${r+1},${c}`] !== cid) cell.style.borderBottom = '3px solid #0f172a';
+            if (c === 0 || cmap[`${r},${c-1}`] !== cid) cell.style.borderLeft = '3px solid #0f172a';
+            if (c === 3 || cmap[`${r},${c+1}`] !== cid) cell.style.borderRight = '3px solid #0f172a';
+            if (checkMode && val !== null) {
+              cell.classList.add(val === p.solution[r][c] ? 'ok' : 'err');
+            }
+            const lbl = topLefts.get(`${r},${c}`);
+            if (lbl) {
+              const sp = document.createElement('span');
+              sp.className = 'cage-lbl';
+              sp.textContent = lbl;
+              cell.appendChild(sp);
+            }
+            const txt = document.createTextNode(val === null ? '' : String(val));
+            cell.appendChild(txt);
+            cell.onclick = () => {
+              userGrid[r][c] = val === null ? 1 : (val < 4 ? val + 1 : null);
+              msgEl.textContent = '';
+              renderPuzzle();
+            };
+            gridEl.appendChild(cell);
+          }
+        }
+      }
+    }
+
+    document.getElementById('checkBtn').onclick = () => {
+      const p = puzzles[cur];
+      const n = p.solution.length;
+      let filled = true, correct = true;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        if (userGrid[r][c] === null) filled = false;
+        if (userGrid[r][c] !== p.solution[r][c]) correct = false;
+      }
+      renderPuzzle(true);
+      if (correct) {
+        msgEl.style.color = '#059669';
+        msgEl.textContent = isEn ? '🎉 Correct! Great job!' : '🎉 正解！素晴らしいです！';
+        if (typeof gtag === 'function') gtag('event', 'kdp_puzzle_solved', { day: p.day, type: p.type });
+      } else {
+        msgEl.style.color = '#b45309';
+        msgEl.textContent = !filled
+          ? (isEn ? 'Some cells are still empty.' : 'まだ空いているマスがあります。')
+          : (isEn ? 'Some cells do not match yet.' : '赤色のマスを見直してみてください。');
+      }
+    };
+    document.getElementById('resetBtn').onclick = () => { initUserGrid(); renderPuzzle(); };
+    document.getElementById('solveBtn').onclick = () => {
+      userGrid = puzzles[cur].solution.map(r => r.slice());
+      renderPuzzle(true);
+      msgEl.style.color = '#475569';
+      msgEl.textContent = isEn ? 'Solution displayed.' : '解答を表示しました。';
+    };
+
+    fetch('./puzzles.json').then(r => r.json()).then(data => {
+      puzzles = data;
+      const qDay = Number(new URLSearchParams(location.search).get('day'));
+      if (qDay >= 1 && qDay <= puzzles.length) cur = qDay - 1;
+      initUserGrid();
+      renderDays();
+      applyLang();
+    });
+  </script>
+</body>
+</html>
