@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="O-memxCiSO-WRzpY-kb2RsYQvkzZVKt_T3LLNUED2IM" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Co Creation Lab — Practical Tools &amp; Creative Engineering</title>
-  <meta name="description" content="Co Creation Lab builds practical web tools, browser extensions, and workflow automation kits. Explore Simple Automation Lab and our free browser-based utilities." />
-  <meta property="og:title" content="Co Creation Lab — Practical Tools &amp; Creative Engineering" />
-  <meta property="og:description" content="Practical web tools, Chrome extensions, and Google Workspace automation kits by Co Creation Lab." />
+  <title>Co Creation Lab — Indie Maker, Hardware &amp; Software Studio</title>
+  <meta name="description" content="Co Creation Lab is an independent maker and engineering studio building 3D-printed hardware, parametric CAD, free browser utilities, logic puzzles, and indie web games." />
+  <meta property="og:title" content="Co Creation Lab — Indie Maker, Hardware &amp; Software Studio" />
+  <meta property="og:description" content="3D-printed mechanisms, DIY CAD controllers, zero-signup web tools, logic puzzles, and browser games." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blaugrana0413-cmd.github.io/" />
   <link rel="canonical" href="https://blaugrana0413-cmd.github.io/" />
@@ -64,6 +64,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
     .brand {
       display: flex;
@@ -90,6 +91,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
+      flex-wrap: wrap;
     }
     .nav-link {
       font-size: 14px;
@@ -117,9 +119,7 @@
       padding: 52px 24px 72px;
       flex: 1;
     }
-    .hero {
-      margin-bottom: 44px;
-    }
+    .hero { margin-bottom: 44px; }
     .pill {
       display: inline-block;
       background: var(--accent-soft);
@@ -140,7 +140,7 @@
     .hero p {
       font-size: 16px;
       color: var(--text-muted);
-      max-width: 660px;
+      max-width: 680px;
     }
 
     .section-label {
@@ -162,11 +162,11 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 32px;
+      padding: 30px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
       transition: transform 0.15s, border-color 0.15s;
     }
     .lab-card:hover {
@@ -181,7 +181,7 @@
       gap: 10px;
     }
     .lab-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -213,35 +213,28 @@
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 4px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 10px;
       font-size: 14px;
       font-weight: 700;
       transition: background 0.15s, transform 0.1s;
     }
     .btn:hover { text-decoration: none; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
+    .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-dark); }
-    .btn-secondary {
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .btn-secondary { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
     .btn-secondary:hover { background: #e2e8f0; }
 
     .quick-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 16px;
     }
     .mini-card {
@@ -253,20 +246,9 @@
       flex-direction: column;
       gap: 8px;
     }
-    .mini-card h3 {
-      font-size: 15px;
-      font-weight: 700;
-    }
-    .mini-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      flex: 1;
-    }
-    .mini-link {
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
+    .mini-card h3 { font-size: 15px; font-weight: 700; }
+    .mini-card p { font-size: 13px; color: var(--text-muted); flex: 1; }
+    .mini-link { font-size: 13px; font-weight: 700; margin-top: 4px; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -284,11 +266,7 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-    .footer-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
     .footer-links a { color: var(--text-subtle); }
     .footer-links a:hover { color: var(--accent); }
 
@@ -305,14 +283,11 @@
         <span>Co Creation Lab</span>
       </a>
       <div class="nav-right">
-        <a href="/automation/" class="nav-link">
-          <span data-lang="ja">業務自動化ラボ</span>
-          <span data-lang="en">Automation Lab</span>
-        </a>
-        <a href="/csv-fixer/" class="nav-link">
-          <span data-lang="ja">無料ツール</span>
-          <span data-lang="en">Free Tools</span>
-        </a>
+        <a href="/3d/" class="nav-link"><span data-lang="ja">3D・ものづくり</span><span data-lang="en">3D &amp; Hardware</span></a>
+        <a href="/automation/" class="nav-link"><span data-lang="ja">便利ツール</span><span data-lang="en">Tools</span></a>
+        <a href="/puzzles/" class="nav-link"><span data-lang="ja">パズル</span><span data-lang="en">Puzzles</span></a>
+        <a href="/games/" class="nav-link"><span data-lang="ja">ゲーム</span><span data-lang="en">Games</span></a>
+        <a href="/notes/" class="nav-link"><span data-lang="ja">記事・ログ</span><span data-lang="en">Notes</span></a>
         <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">EN / 日本語</button>
       </div>
     </div>
@@ -320,117 +295,165 @@
 
   <main>
     <section class="hero">
-      <span class="pill">CO CREATION LAB &bull; OFFICIAL PORTAL</span>
+      <span class="pill">CO CREATION LAB &bull; INDIE MAKER &amp; ENGINEERING STUDIO</span>
       <h1>
-        <span data-lang="ja">毎日の作業を軽やかにする、<br />小さなツールとものづくりの実験室。</span>
-        <span data-lang="en">A creative engineering lab<br />building practical tools for everyday work.</span>
+        <span data-lang="ja">3Dものづくり・便利ツール・パズルと遊びの実験室。</span>
+        <span data-lang="en">An indie studio building 3D hardware,<br />browser utilities, puzzles, and web games.</span>
       </h1>
       <p>
-        <span data-lang="ja">Co Creation Lab は、登録不要で使える無料Webツール、プライバシー重視のChrome拡張機能、Google Workspace業務自動化キットなどを開発・公開するプロジェクトハブです。</span>
-        <span data-lang="en">Co Creation Lab is an independent studio building zero-signup web utilities, 100% local Chrome extensions, and Google Workspace automation kits.</span>
+        <span data-lang="ja">Co Creation Lab は、3Dプリント機構や自作コントローラー（TERRA NAUTS）、登録不要の無料Webツール、ロジックパズル、オリジナルブラウザゲームを開発・公開している個人ラボです。</span>
+        <span data-lang="en">Co Creation Lab is an independent maker &amp; software lab sharing open hardware, parametric 3D designs, zero-signup browser utilities, logic puzzles, and indie web games.</span>
       </p>
     </section>
 
     <div class="section-label">
-      <span data-lang="ja">公開中のラボ / セクション</span>
-      <span data-lang="en">Active Sections</span>
+      <span data-lang="ja">事業部 / メインプロジェクト</span>
+      <span data-lang="en">Divisions &amp; Featured Projects</span>
     </div>
 
     <section class="lab-grid">
       <article class="lab-card">
         <div class="lab-header">
-          <h2 class="lab-title">Simple Automation Lab</h2>
-          <span class="status-badge">ACTIVE &bull; 9+ TOOLS</span>
+          <h2 class="lab-title">3D &amp; Hardware Lab (TERRA NAUTS)</h2>
+          <span class="status-badge" style="background:#dbeafe;color:#1e40af;">3D &amp; HARDWARE</span>
         </div>
         <p class="lab-desc">
-          <span data-lang="ja">フリーランス・個人事業主・バックオフィス業務の「面倒な手作業」を1クリックで自動化するツール群。完全ローカル動作の無料Webツール、Chrome拡張機能（TableSnap / PromptClip）、Google Apps Script自動化キットを提供しています。</span>
-          <span data-lang="en">One-click automation tools for freelancers and solo operators. Includes free 100% browser-based utilities, privacy-first Chrome extensions (TableSnap, PromptClip), and ready-to-use Google Workspace / GAS kits.</span>
+          <span data-lang="ja">ESP32-S3 搭載の無線3Dマウス「Pocket 3D Mouse v2」、CadQuery によるパラメトリックCAD、Print-in-Place の物理トイや日本の伝統木工継手パズルなどを設計・公開しています。</span>
+          <span data-lang="en">Home of Pocket 3D Mouse v2 (ESP32-S3 wireless controller for Fusion 360), parametric CadQuery templates, and 3D-printed mechanical toys &amp; joinery puzzles.</span>
         </p>
         <div class="feature-pills">
-          <span class="feature-pill">
-            <span data-lang="ja">無料Webツール（登録不要）</span>
-            <span data-lang="en">Free Web Tools</span>
-          </span>
+          <span class="feature-pill">Pocket 3D Mouse v2</span>
+          <span class="feature-pill">CadQuery / Code-CAD</span>
+          <span class="feature-pill">3D Printed Toys</span>
+        </div>
+        <div class="cta-row">
+          <a href="/3d/" class="btn btn-primary" style="background:#2563eb;">
+            <span data-lang="ja">3D・ものづくり事業部を見る &rarr;</span>
+            <span data-lang="en">Explore 3D &amp; Hardware Lab &rarr;</span>
+          </a>
+          <a href="https://www.printables.com/model/1958646-pocket-3d-mouse-v2-wireless-4-button-fusion-360-co" target="_blank" rel="noopener" class="btn btn-secondary">
+            <span data-lang="ja">Pocket 3D Mouse v2 (Printables)</span>
+            <span data-lang="en">3D Mouse v2 (Printables)</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="lab-card">
+        <div class="lab-header">
+          <h2 class="lab-title">Simple Automation Lab</h2>
+          <span class="status-badge">WEB TOOLS &amp; EXTENSIONS</span>
+        </div>
+        <p class="lab-desc">
+          <span data-lang="ja">ブラウザ内だけで完結する無料ツール群（CSV文字化け修正、AIトークン計算、請求書PDF作成、洗剤NG判定ナビなど）と、ローカル動作のChrome拡張・GAS自動化キットを公開しています。</span>
+          <span data-lang="en">Zero-signup browser utilities (CSV fixer, AI token counter, invoice maker, cleaning guide) alongside privacy-first Chrome extensions and Google Workspace scripts.</span>
+        </p>
+        <div class="feature-pills">
+          <span class="feature-pill">100% Local &amp; Free</span>
           <span class="feature-pill">Chrome Extensions</span>
           <span class="feature-pill">Google Apps Script</span>
-          <span class="feature-pill">100% Local &amp; Privacy-First</span>
         </div>
         <div class="cta-row">
           <a href="/automation/" class="btn btn-primary">
-            <span data-lang="ja">Simple Automation Lab を見る &rarr;</span>
-            <span data-lang="en">Explore Simple Automation Lab &rarr;</span>
+            <span data-lang="ja">便利ツール一覧を見る &rarr;</span>
+            <span data-lang="en">Explore Web Tools &rarr;</span>
           </a>
-          <a href="/csv-fixer/" class="btn btn-secondary">
-            <span data-lang="ja">無料ツール：CSV文字化け修正</span>
-            <span data-lang="en">Free Tool: CSV Fixer</span>
+          <a href="/cleaning-navi/" class="btn btn-secondary">
+            <span data-lang="ja">くらし：洗剤＆素材NGナビ</span>
+            <span data-lang="en">Cleaning Safety Guide</span>
           </a>
-          <a href="/ai-token-counter/" class="btn btn-secondary">
-            <span data-lang="ja">無料ツール：AIトークン計算</span>
-            <span data-lang="en">Free Tool: AI Token Counter</span>
+          <a href="/csv-fixer/" class="btn btn-secondary">CSV Fixer</a>
+        </div>
+      </article>
+
+      <article class="lab-card">
+        <div class="lab-header">
+          <h2 class="lab-title">Logic Press Lab</h2>
+          <span class="status-badge" style="background:#fef3c7;color:#92400e;">PUZZLES &amp; BOOKS</span>
+        </div>
+        <p class="lab-desc">
+          <span data-lang="ja">数学的に「唯一解」を検証したバイナリパズル・迷路・計算パズル書籍（Amazon KDP）と、ブラウザですぐ遊べる無料パズル体験版、アルゴリズム解説動画を展開しています。</span>
+          <span data-lang="en">Mathematically verified logic puzzles (Binairo, Mazes, Calcudoku) published on Amazon KDP, paired with an interactive browser playable sampler and explainer videos.</span>
+        </p>
+        <div class="feature-pills">
+          <span class="feature-pill">Browser Playable Demo</span>
+          <span class="feature-pill">Verified Unique Solutions</span>
+          <span class="feature-pill">KDP &amp; YouTube</span>
+        </div>
+        <div class="cta-row">
+          <a href="/puzzles/" class="btn btn-primary" style="background:#d97706;">
+            <span data-lang="ja">無料Webパズルで遊ぶ &rarr;</span>
+            <span data-lang="en">Play Free Logic Puzzles &rarr;</span>
           </a>
-          <a href="/invoice-maker/" class="btn btn-secondary">
-            <span data-lang="ja">無料ツール：請求書PDFメーカー</span>
-            <span data-lang="en">Free Tool: Invoice PDF Maker</span>
-          </a>
+          <a href="https://www.youtube.com/@cocreationlab-official" target="_blank" rel="noopener" class="btn btn-secondary">YouTube</a>
         </div>
       </article>
 
       <article class="lab-card">
         <div class="lab-header">
           <h2 class="lab-title">Co:Creation Game Lab</h2>
-          <span class="status-badge" style="background:#dcfce7;color:#15803d;">GAME DIVISION</span>
+          <span class="status-badge" style="background:#dcfce7;color:#15803d;">INDIE GAMES</span>
         </div>
         <p class="lab-desc">
-          <span data-lang="ja">登録不要・インストール不要でスマホやPCからすぐ遊べるオリジナルWebゲーム専門の事業部。1画面完結の迷宮パズルアクションなどを公開しています。</span>
-          <span data-lang="en">Original browser-playable games crafted for instant play on mobile and desktop with zero installation or signup.</span>
+          <span data-lang="ja">インストール不要でスマホやPCからすぐ遊べるオリジナルブラウザゲーム専門の事業部。itch.io でも HTML5 版や効果音素材を公開しています。</span>
+          <span data-lang="en">Original browser-playable games crafted for instant play on mobile and desktop with zero installation or signup. Also available on itch.io.</span>
         </p>
         <div class="feature-pills">
           <span class="feature-pill">Original Web Games</span>
-          <span class="feature-pill">Mobile &amp; PC</span>
+          <span class="feature-pill">HTML5 / Mobile &amp; PC</span>
           <span class="feature-pill">No Login Required</span>
         </div>
         <div class="cta-row">
           <a href="/games/" class="btn btn-primary" style="background:#059669;">
-            <span data-lang="ja">Co:Creation Game Lab を見る &rarr;</span>
+            <span data-lang="ja">ゲーム一覧を見る &rarr;</span>
             <span data-lang="en">Explore Game Lab &rarr;</span>
           </a>
           <a href="/pokko-moss-ruins/" class="btn btn-secondary">
-            <span data-lang="ja">遊ぶ：ポッコの苔むした遺跡</span>
+            <span data-lang="ja">遊ぶ：ポッコと苔の古都</span>
             <span data-lang="en">Play: Pokko Moss Ruins</span>
           </a>
+          <a href="/salt-star-raid/" class="btn btn-secondary">Salt Star Raid</a>
         </div>
       </article>
     </section>
 
     <div class="section-label">
-      <span data-lang="ja">すぐ使えるおすすめリンク</span>
-      <span data-lang="en">Quick Links</span>
+      <span data-lang="ja">記事・AI実験・遊びのプロジェクト</span>
+      <span data-lang="en">Articles, AI Experiments &amp; Fun Media</span>
     </div>
 
     <section class="quick-grid">
       <div class="mini-card">
         <h3>
-          <span data-lang="ja">CSV文字化け一発修正ツール</span>
-          <span data-lang="en">CSV Encoding Fixer</span>
+          <span data-lang="ja">note・開発ログ一覧</span>
+          <span data-lang="en">Articles &amp; Build Logs</span>
         </h3>
         <p>
-          <span data-lang="ja">Shift_JIS / UTF-8 を自動判定し、Excelで文字化けしないBOM付きUTF-8へブラウザ内だけで変換。</span>
-          <span data-lang="en">Auto-detect Shift_JIS / UTF-8 and convert to Excel-safe UTF-8 with BOM 100% locally in your browser.</span>
+          <span data-lang="ja">3Dレシピ・Extra（TERRA NAUTS）、くらしと仕事の便利ツールラボ（note）、Hackaday.io への玄関口。</span>
+          <span data-lang="en">Hub for our Japanese note publications, English Hackaday.io hardware logs, and YouTube explainers.</span>
         </p>
-        <a href="/csv-fixer/" class="mini-link">
-          <span data-lang="ja">ツールを開く（無料）&rarr;</span>
-          <span data-lang="en">Open Tool (Free) &rarr;</span>
+        <a href="/notes/" class="mini-link">
+          <span data-lang="ja">記事ハブを見る &rarr;</span>
+          <span data-lang="en">View Articles Hub &rarr;</span>
         </a>
       </div>
 
       <div class="mini-card">
-        <h3>
-          <span data-lang="ja">F1 TIME-TRAVEL LAP</span>
-          <span data-lang="en">F1 Virtual Time-Travel Lap</span>
-        </h3>
+        <h3>AgentReady</h3>
         <p>
-          <span data-lang="ja">1967葉巻型V12から2026次世代マシンまで、7時代のF1オンボードを繋いで伝説のサーキット1周を駆け抜けるインタラクティブ図鑑（第1弾：鈴鹿）。</span>
-          <span data-lang="en">Interactive 7-era F1 sim onboard relay around iconic circuits, from 1967 V12 to 2026 machines (Vol.1: Suzuka).</span>
+          <span data-lang="ja">Webサイトの AI エージェント対応度（0〜100点）診断＆ llms.txt 自動生成実験ツール。</span>
+          <span data-lang="en">Experimental AI Agent Readiness scorer (0–100) and instant llms.txt generator.</span>
+        </p>
+        <a href="https://agent-ready-f0d.pages.dev/" target="_blank" rel="noopener" class="mini-link">
+          <span data-lang="ja">診断ツールを開く &rarr;</span>
+          <span data-lang="en">Open AgentReady &rarr;</span>
+        </a>
+      </div>
+
+      <div class="mini-card">
+        <h3>F1 TIME-TRAVEL LAP</h3>
+        <p>
+          <span data-lang="ja">1967葉巻型から2026マシンまで、7時代のF1オンボードで伝説のサーキット1周を駆け抜ける図鑑（鈴鹿・モナコ）。</span>
+          <span data-lang="en">Interactive 7-era F1 onboard relay around iconic circuits (Suzuka &amp; Monaco), from 1967 to 2026.</span>
         </p>
         <a href="/f1-timetravel/" class="mini-link">
           <span data-lang="ja">1周タイムトラベルを見る &rarr;</span>
@@ -444,41 +467,12 @@
           <span data-lang="en">Useless Machine Museum</span>
         </h3>
         <p>
-          <span data-lang="ja">押しても絶対に自分でスイッチを消してくる箱で遊べるミニおもちゃ＆世界の無意味マシン動画・豆知識図鑑。</span>
+          <span data-lang="ja">自分でスイッチを消す箱で遊べるミニおもちゃ＆世界の無意味マシン動画・豆知識図鑑。</span>
           <span data-lang="en">Play with an interactive Useless Box that turns itself off, plus curated videos and trivia.</span>
         </p>
         <a href="/useless-museum/" class="mini-link">
-          <span data-lang="ja">箱で遊んでみる &rarr;</span>
-          <span data-lang="en">Play with the Box &rarr;</span>
-        </a>
-      </div>
-
-      <div class="mini-card">
-        <h3>
-          <span data-lang="ja">note 業務自動化ノウハウ</span>
-          <span data-lang="en">Guides &amp; Articles (JP)</span>
-        </h3>
-        <p>
-          <span data-lang="ja">Gmail・スプレッドシート・請求書管理の時短テクニックやGAS導入ガイドを無料で公開中。</span>
-          <span data-lang="en">Free Japanese tutorials on Gmail, Google Sheets, invoicing, and GAS workflow automation.</span>
-        </p>
-        <a href="https://note.com/tasty_plover2394" target="_blank" rel="noopener" class="mini-link">
-          note.com &rarr;
-        </a>
-      </div>
-
-      <div class="mini-card">
-        <h3>
-          <span data-lang="ja">公式ショップ（BOOTH / Gumroad）</span>
-          <span data-lang="en">Official Storefronts</span>
-        </h3>
-        <p>
-          <span data-lang="ja">コピペで導入できる業務自動化GASキットやChrome拡張のPro版ライセンスを配布しています。</span>
-          <span data-lang="en">Ready-to-use automation templates and Chrome extension Pro licenses on BOOTH &amp; Gumroad.</span>
-        </p>
-        <a href="/automation/#storefronts" class="mini-link">
-          <span data-lang="ja">ストア一覧を見る &rarr;</span>
-          <span data-lang="en">View Storefronts &rarr;</span>
+          <span data-lang="ja">博物館を見る &rarr;</span>
+          <span data-lang="en">Visit Museum &rarr;</span>
         </a>
       </div>
     </section>
@@ -488,10 +482,14 @@
     <div class="footer-inner">
       <span>&copy; 2026 Co Creation Lab</span>
       <div class="footer-links">
-        <a href="/automation/">Simple Automation Lab</a>
+        <a href="/3d/">3D &amp; Hardware</a>
+        <a href="/automation/">Tools</a>
+        <a href="/puzzles/">Puzzles</a>
+        <a href="/games/">Games</a>
+        <a href="/notes/">Notes</a>
+        <a href="https://hackaday.io/project/206160-co-creating-3d-controller-with-ai-agents" target="_blank" rel="noopener">Hackaday</a>
+        <a href="https://www.youtube.com/@cocreationlab-official" target="_blank" rel="noopener">YouTube</a>
         <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="https://cocreation-lab.booth.pm/" target="_blank" rel="noopener">BOOTH</a>
-        <a href="https://blaugrana8.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
       </div>
     </div>
   </footer>
